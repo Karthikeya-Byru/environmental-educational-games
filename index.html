@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 EcoLearn - Environmental Education Games</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            padding: 60px 0;
+            color: white;
+        }
+
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #FFD700, #FFA500, #FF69B4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            text-align: center;
+            min-width: 120px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #FFD700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Games Grid */
+        .games-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .section-description {
+            text-align: center;
+            font-size: 1.1rem;
+            color: white;
+            opacity: 0.9;
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .game-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 0;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            border-color: #FFD700;
+        }
+
+        .game-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .game-number {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .game-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .game-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .game-type {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        .game-body {
+            padding: 25px;
+        }
+
+        .game-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .game-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .feature-tag {
+            background: #f0f9ff;
+            color: #0369a1;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .play-button {
+            width: 100%;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .play-button:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .play-button:hover:before {
+            left: 100%;
+        }
+
+        .play-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .achievement-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .progress-section {
+            background: rgba(255,255,255,0.1);
+            margin: 40px 0;
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .progress-bar {
+            background: rgba(255,255,255,0.2);
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #10b981, #34d399);
+            height: 100%;
+            width: 0%;
+            transition: width 1s ease;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        .progress-fill:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 60px 0;
+            color: white;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #FFD700;
+        }
+
+        .footer p {
+            margin: 10px 0;
+            opacity: 0.9;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .title { font-size: 2.5rem; }
+            .subtitle { font-size: 1.1rem; }
+            .stats { gap: 20px; }
+            .games-grid { grid-template-columns: 1fr; gap: 20px; }
+            .section-title { font-size: 2rem; }
+        }
+
+        /* Floating particles animation */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+            50% { transform: translateY(-100px) rotate(180deg); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">🌍</div>
+            <h1 class="title">EcoLearn</h1>
+            <p class="subtitle">Master Environmental Protection Through Interactive Gaming</p>
+            
+            <div class="progress-section">
+                <h3 style="color: #FFD700; margin-bottom: 15px;">🎯 Your Learning Journey</h3>
+                <p style="margin-bottom: 20px;">Complete all 6 games to become an Environmental Champion!</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="completedGames">0</span>
+                        <span class="stat-label">Games Completed</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalScore">0</span>
+                        <span class="stat-label">Total Score</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="achievements">0</span>
+                        <span class="stat-label">Achievements</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Games Section -->
+        <section class="games-section">
+            <h2 class="section-title">🎮 Environmental Games Collection</h2>
+            <p class="section-description">
+                Embark on an educational journey through interactive games that teach waste management, 
+                recycling, and sustainable living practices. Each game builds your environmental knowledge!
+            </p>
+
+            <div class="games-grid">
+                <!-- Game 1: Waste Sorting -->
+                <div class="game-card" onclick="playGame('SortingWasteGame.html', 1)" data-game="1">
+                    <div class="game-header">
+                        <div class="game-number">1</div>
+                        <div class="achievement-badge" id="badge1"></div>
+                        <span class="game-icon">🗂️</span>
+                        <h3 class="game-title">Waste Sorting Challenge</h3>
+                        <span class="game-type">Drag & Drop</span>
+                    </div>
+                    <div class="game-body">
+                        <p class="game-description">
+                            Learn proper waste segregation by dragging items into correct bins. 
+                            Master the art of sorting organic, recyclable, and hazardous materials!
+                        </p>
+                        <div class="game-features">
+                            <span class="feature-tag">Interactive Learning</span>
+                            <span class="feature-tag">Real-time Feedback</span>
+                            <span class="feature-tag">Score System</span>
+                        </div>
+                        <button class="play-button">🎮 Start Sorting</button>
+                    </div>
+                </div>
+
+                <!-- Game 2: Composting -->
+                <div class="game-card" onclick="playGame('CompostGame.html', 2)" data-game="2">
+                    <div class="game-header" style="background: linear-gradient(135deg, #22c55e, #16a34a);">
+                        <div class="game-number">2</div>
+                        <div class="achievement-badge" id="badge2"></div>
+                        <span class="game-icon">🌱</span>
+                        <h3 class="game-title">Composting Master</h3>
+                        <span class="game-type">Click & Learn</span>
+                    </div>
+                    <div class="game-body">
+                        <p class="game-description">
+                            Discover what materials can be composted! Click on compostable items 
+                            and learn how to create nutrient-rich soil for plants.
+                        </p>
+                        <div class="game-features">
+                            <span class="feature-tag">Educational Tips</span>
+                            <span class="feature-tag">Time Challenge</span>
+                            <span class="feature-tag">Life System</span>
+                        </div>
+                        <button class="play-button">🎮 Learn Composting</button>
+                    </div>
+                </div>
+
+                <!-- Game 3: Plastic Run -->
+                <div class="game-card" onclick="playGame('PlasticRunGame.html', 3)" data-game="3">
+                    <div class="game-header" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">
+                        <div class="game-number">3</div>
+                        <div class="achievement-badge" id="badge3"></div>
+                        <span class="game-icon">🏃</span>
+                        <h3 class="game-title">Eco Hero Run</h3>
+                        <span class="game-type">Endless Runner</span>
+                    </div>
+                    <div class="game-body">
+                        <p class="game-description">
+                            Run through polluted streets as an eco-hero! Collect reusable items 
+                            while avoiding single-use plastics in this exciting runner game.
+                        </p>
+                        <div class="game-features">
+                            <span class="feature-tag">Action Gameplay</span>
+                            <span class="feature-tag">Increasing Difficulty</span>
+                            <span class="feature-tag">Power-ups</span>
+                        </div>
+                        <button class="play-button">🎮 Start Running</button>
+                    </div>
+                </div>
+
+                <!-- Game 4: E-Waste -->
+                <div class="game-card" onclick="playGame('EwasteGame.html', 4)" data-game="4">
+                    <div class="game-header" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                        <div class="game-number">4</div>
+                        <div class="achievement-badge" id="badge4"></div>
+                        <span class="game-icon">💻</span>
+                        <h3 class="game-title">E-Waste Expert</h3>
+                        <span class="game-type">Educational Puzzle</span>
+                    </div>
+                    <div class="game-body">
+                        <p class="game-description">
+                            Learn proper electronic waste disposal! Match devices with correct 
+                            disposal methods and understand the importance of responsible e-waste handling.
+                        </p>
+                        <div class="game-features">
+                            <span class="feature-tag">Multiple Choice</span>
+                            <span class="feature-tag">Detailed Explanations</span>
+                            <span class="feature-tag">Progress Tracking</span>
+                        </div>
+                        <button class="play-button">🎮 Master E-Waste</button>
+                    </div>
+                </div>
+
+                <!-- Game 5: Three Rs -->
+                <div class="game-card" onclick="playGame('ThreeRsGame.html', 5)" data-game="5">
+                    <div class="game-header" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                        <div class="game-number">5</div>
+                        <div class="achievement-badge" id="badge5"></div>
+                        <span class="game-icon">♻️</span>
+                        <h3 class="game-title">3Rs Challenge</h3>
+                        <span class="game-type">Strategy Quiz</span>
+                    </div>
+                    <div class="game-body">
+                        <p class="game-description">
+                            Master the environmental hierarchy: Reduce, Reuse, Recycle! 
+                            Make strategic decisions for various scenarios and learn sustainable choices.
+                        </p>
+                        <div class="game-features">
+                            <span class="feature-tag">Strategic Thinking</span>
+                            <span class="feature-tag">Scenario-based</span>
+                            <span class="feature-tag">Best Practices</span>
+                        </div>
+                        <button class="play-button">🎮 Take Challenge</button>
+                    </div>
+                </div>
+
+                <!-- Game 6: Final Quiz -->
+                <div class="game-card" onclick="playGame('FinalQuizGame.html', 6)" data-game="6">
+                    <div class="game-header" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+                        <div class="game-number">6</div>
+                        <div class="achievement-badge" id="badge6"></div>
+                        <span class="game-icon">🏆</span>
+                        <h3 class="game-title">Final Championship</h3>
+                        <span class="game-type">Timed Quiz</span>
+                    </div>
+                    <div class="game-body">
+                        <p class="game-description">
+                            The ultimate test of your environmental knowledge! 
+                            Answer rapid-fire questions and prove you're ready to save the planet!
+                        </p>
+                        <div class="game-features">
+                            <span class="feature-tag">Comprehensive Test</span>
+                            <span class="feature-tag">Time Pressure</span>
+                            <span class="feature-tag">Final Certification</span>
+                        </div>
+                        <button class="play-button">🎮 Final Test</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>🌟 Join the Environmental Revolution!</h3>
+            <p>Every game completed brings you closer to becoming an environmental champion.</p>
+            <p>Share your progress and inspire others to protect our planet!</p>
+            <p style="margin-top: 30px; opacity: 0.7; font-size: 0.9rem;">
+                Built with ❤️ using Phaser.js | Making environmental education fun and engaging
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Progress tracking
+        let gameProgress = {
+            completedGames: 0,
+            totalScore: 0,
+            achievements: 0,
+            gamesCompleted: []
+        };
+
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.width = particle.style.height = (Math.random() * 8 + 4) + 'px';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Load progress
+        function loadProgress() {
+            const saved = localStorage.getItem('ecoLearnProgress');
+            if (saved) {
+                gameProgress = JSON.parse(saved);
+                updateUI();
+            }
+        }
+
+        // Save progress
+        function saveProgress() {
+            localStorage.setItem('ecoLearnProgress', JSON.stringify(gameProgress));
+        }
+
+        // Update UI
+        function updateUI() {
+            document.getElementById('completedGames').textContent = gameProgress.completedGames;
+            document.getElementById('totalScore').textContent = gameProgress.totalScore;
+            document.getElementById('achievements').textContent = gameProgress.achievements;
+            
+            const progressPercent = (gameProgress.completedGames / 6) * 100;
+            document.getElementById('progressFill').style.width = progressPercent + '%';
+
+            // Update achievement badges
+            gameProgress.gamesCompleted.forEach(gameNum => {
+                const badge = document.getElementById(`badge${gameNum}`);
+                if (badge) {
+                    badge.textContent = '✅';
+                    badge.parentElement.parentElement.style.border = '2px solid #10b981';
+                }
+            });
+        }
+
+        // Play game
+        function playGame(gameFile, gameNumber) {
+            // Add loading effect
+            const card = document.querySelector(`[data-game="${gameNumber}"]`);
+            card.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                window.open(gameFile, '_blank');
+                card.style.transform = '';
+            }, 200);
+        }
+
+        // Complete game
+        function completeGame(gameNumber, score = 0) {
+            if (!gameProgress.gamesCompleted.includes(gameNumber)) {
+                gameProgress.gamesCompleted.push(gameNumber);
+                gameProgress.completedGames++;
+                gameProgress.achievements++;
+            }
+            gameProgress.totalScore += score;
+            
+            saveProgress();
+            updateUI();
+            
+            // Show celebration
+            if (gameProgress.completedGames === 6) {
+                setTimeout(() => {
+                    alert('🎉 Congratulations! You are now an Environmental Champion! 🌍');
+                }, 500);
+            }
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            createParticles();
+            loadProgress();
+            
+            // Add hover effects
+            document.querySelectorAll('.game-card').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+        });
+
+        // Listen for game completion messages
+        window.addEventListener('message', (event) => {
+            if (event.data.type === 'gameComplete') {
+                completeGame(event.data.game, event.data.score);
+            }
+        });
+    </script>
+</body>
+</html>
+*** End Partial File (continued)
